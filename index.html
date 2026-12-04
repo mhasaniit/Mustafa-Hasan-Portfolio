@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mustafa Hasan's portfolio in applied cybersecurity, cloud security, and information technology.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Mustafa Hasan | Cybersecurity &amp; IT</title>
+  <style>
+    :root {
+      --ink: #172034;
+      --muted: #4e5b70;
+      --blue: #173fa0;
+      --line: #d9e0eb;
+      --soft: #eaf3f0;
+      --white: #fff;
+      --rust: #9a4228;
+      --sans: "Segoe UI", system-ui, sans-serif;
+      --serif: Georgia, "Times New Roman", serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--white); font: 1rem/1.65 var(--sans); }
+    a { color: var(--blue); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+    a:hover { color: var(--rust); }
+    :focus-visible { outline: 3px solid var(--rust); outline-offset: 4px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2 { font-family: var(--serif); font-weight: 400; line-height: 1.06; }
+    h2 { font-size: 2.75rem; }
+    h3 { font-size: 1.18rem; line-height: 1.25; }
+    ul { margin: 0; padding-inline-start: 1.25rem; }
+    li + li { margin-top: .4rem; }
+    li::marker { color: var(--blue); }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1100px, 100% - 48px); margin-inline: auto; }
+    .skip { position: fixed; left: 1rem; top: 1rem; z-index: 2; padding: .75rem; background: white; transform: translateY(-200%); }
+    .skip:focus { transform: none; }
+    header { background: var(--white); border-bottom: 1px solid var(--line); }
+    .nav, .footer { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1.5rem; flex-wrap: wrap; }
+    .nav { min-height: 72px; }
+    .brand { display: inline-flex; align-items: center; gap: .7rem; font-weight: 750; text-decoration: none; color: var(--ink); }
+    .brand:hover { color: var(--blue); }
+    .initials { display: grid; place-items: center; width: 36px; height: 36px; color: white; background: #123d3b; border-radius: 4px; font-size: .8rem; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+    .nav-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: .94rem; font-weight: 650; text-decoration: none; }
+    .nav-links a:hover { color: var(--blue); text-decoration: underline; }
+    .intro { background: #f2f7f5; border-bottom: 1px solid #d3e0dc; }
+    .intro-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 285px); align-items: center; gap: 48px; padding-block: 44px 36px; }
+    .intro h1 { font-size: 4.9rem; margin-block: .45rem 1rem; }
+    .eyebrow { color: var(--blue); font-size: .8rem; font-weight: 750; text-transform: uppercase; }
+    .discipline { font-size: 1.25rem; font-weight: 650; }
+    .bio { color: var(--muted); margin-top: 1rem; max-width: 55ch; }
+    .portrait { width: 100%; height: auto; border-radius: 6px; border: 1px solid #c2d5ce; box-shadow: 0 12px 26px #123d3b14; }
+    .interests { border-top: 1px solid #d3e0dc; padding-block: 22px 36px; }
+    .interests h2 { margin-bottom: 16px; font: 700 1.3rem/1.25 var(--sans); }
+    .interest-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .interest { padding: 16px; border: 1px solid #d3e0dc; border-radius: 6px; background: white; }
+    .interest p { margin-top: .4rem; color: var(--muted); font-size: .94rem; }
+    .scene {
+      position: relative;
+      height: 80px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      border-radius: 4px;
+      background: repeating-linear-gradient(90deg, transparent 0 23px, #ffffff14 23px 24px), #163b3d;
+    }
+    .court::after, .road::after { content: ""; position: absolute; inset: auto 0 10px; border-top: 2px solid #a9cbc4; }
+    .court::before { content: ""; position: absolute; right: 18%; bottom: 11px; width: 40px; height: 17px; border: 1px solid #a9cbc470; border-bottom: 0; border-radius: 24px 24px 0 0; }
+    .pitch::after { content: ""; position: absolute; right: 12%; bottom: 12px; width: 16px; height: 23px; border-top: 2px solid #edcf9d; background: repeating-linear-gradient(90deg, #edcf9d 0 2px, transparent 2px 7px); }
+    .road::after { border-top-style: dashed; }
+    .hoop-ball, .cricket-ball { position: absolute; border-radius: 50%; }
+    .hoop-ball {
+      left: 22%; bottom: 12px; width: 30px; height: 30px;
+      border: 2px solid #8c4328;
+      background: linear-gradient(0deg, transparent 46%, #8c4328 46% 54%, transparent 54%), #eea350;
+      animation: dribble 1.1s ease-in-out infinite;
+    }
+    .hoop-ball::after { content: ""; position: absolute; inset: -2px 6px; border-inline: 2px solid #8c4328; border-radius: 50%; }
+    .cricket-ball { left: 24%; bottom: 18px; width: 13px; height: 13px; border: 1px solid #ffc4a7; background: #dc7056; animation: bowl 2s ease-in-out infinite; }
+    .bat {
+      position: absolute; left: 54%; top: 16px; width: 11px; height: 49px;
+      border-radius: 3px; background: #e5bd80; transform-origin: 50% 4px;
+      animation: swing 2s ease-in-out infinite;
+    }
+    .bat::before { content: ""; position: absolute; left: 3px; top: -7px; width: 5px; height: 16px; border-radius: 2px; background: #abcec8; }
+    .robot {
+      position: absolute; left: calc(50% - 18px); top: 21px; width: 36px; height: 33px;
+      border: 2px solid #a3e7d5; border-radius: 7px; background: #123234;
+      animation: robot-lift 1.7s ease-in-out infinite;
+    }
+    .robot::before { content: ""; position: absolute; top: 11px; left: 7px; width: 5px; height: 5px; border-radius: 50%; background: #a3e7d5; box-shadow: 12px 0 #a3e7d5; }
+    .robot::after { content: ""; position: absolute; top: -9px; left: 14px; height: 8px; border-left: 2px solid #a3e7d5; }
+    .arm { position: absolute; top: 16px; width: 17px; border-top: 2px solid #a3c8ff; }
+    .arm-left { right: 100%; transform-origin: right; animation: wave 1.7s ease-in-out infinite alternate; }
+    .arm-right { left: 100%; transform-origin: left; animation: wave 1.7s ease-in-out infinite alternate-reverse; }
+    .car {
+      position: absolute; left: 12%; bottom: 14px; width: 44px; height: 16px;
+      border-radius: 8px 10px 3px 3px; background: #91b6fa; animation: drive 2.5s ease-in-out infinite alternate;
+    }
+    .car::before { content: ""; position: absolute; inset: -9px 9px auto 10px; height: 12px; border-radius: 7px 8px 0 0; background: #bbdcf9; }
+    .car::after { content: ""; position: absolute; left: 6px; bottom: -4px; width: 9px; height: 9px; border: 2px solid #d4e7e4; border-radius: 50%; background: #172034; box-shadow: 23px 0 #172034, 23px 0 0 1px #d4e7e4; }
+    @keyframes dribble { 0%, 100% { transform: translateY(0) rotate(-18deg); } 50% { transform: translateY(-26px) rotate(28deg); } }
+    @keyframes bowl { 0%, 18% { left: 24%; } 54% { left: 52%; transform: translateY(0); } 80%, 100% { left: 78%; transform: translateY(-16px); } }
+    @keyframes swing { 0%, 28%, 100% { transform: rotate(-22deg); } 56%, 72% { transform: rotate(49deg); } }
+    @keyframes robot-lift { 50% { transform: translateY(-4px); } }
+    @keyframes wave { from { transform: rotate(-24deg); } to { transform: rotate(24deg); } }
+    @keyframes drive { to { left: calc(88% - 44px); } }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.3rem; margin-top: 1.45rem; }
+    .button { display: inline-flex; align-items: center; min-height: 44px; padding: .55rem 1rem; color: white; background: var(--blue); border-radius: 4px; font-weight: 650; text-decoration: none; }
+    .button:hover { background: #112d72; color: white; }
+    .band { padding-block: 64px; }
+    .tint { background: #f6f8fc; border-block: 1px solid var(--line); }
+    .section-grid { display: grid; grid-template-columns: minmax(0, 235px) minmax(0, 1fr); gap: 28px 42px; align-items: start; }
+    .section-title::before { content: ""; display: block; width: 28px; height: 3px; margin-bottom: 12px; background: #287567; }
+    .section-title p, .meta, .project p, .subsection p { color: var(--muted); }
+    .entry, .subsection { padding-block: 1.4rem; border-top: 1px solid var(--line); }
+    .entry-current { border-top: 0; border-inline-start: 3px solid #287567; background: #f2f7f5; padding: 1.2rem 1.35rem; margin-bottom: .4rem; }
+    .entry-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .25rem 1rem; }
+    .meta { font-size: .94rem; }
+    .entry .meta { margin-top: .3rem; }
+    .entry ul { margin-top: .65rem; }
+    .entry-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .35rem; font-weight: 650; }
+    .subsection h3 { margin-bottom: .4rem; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .project { display: flex; flex-direction: column; align-items: flex-start; gap: .75rem; padding: 1.35rem; border: 1px solid var(--line); border-radius: 6px; background: var(--white); }
+    .project .meta { font-size: .85rem; font-weight: 650; }
+    .project a { font-weight: 650; }
+    .project > .button { margin-top: auto; color: var(--blue); background: #eef3fb; }
+    .project > .button:hover { background: var(--blue); color: white; }
+    .project-featured { grid-column: 1 / -1; padding: 1.5rem; background: #edf6f2; border-color: #c7ded5; border-block-start: 3px solid #287567; }
+    .project-featured h3 { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; }
+    .project-featured .actions { margin-top: .4rem; }
+    .skills { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+    .credentials { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+    .credentials ul { margin-top: .65rem; }
+    .credentials time { color: var(--muted); }
+    .contact { background: var(--soft); border-top: 1px solid var(--line); }
+    .contact-list { display: grid; margin: 0; }
+    .contact-list div { display: grid; grid-template-columns: 145px minmax(0, 1fr); gap: .15rem 1rem; padding-block: .65rem; border-top: 1px solid var(--line); }
+    .contact-list dt { font-weight: 650; }
+    .contact-list dd { margin: 0; overflow-wrap: anywhere; }
+    .footer { padding-block: 1rem; color: var(--muted); font-size: .9rem; }
+
+    @media (max-width: 800px) {
+      .interest-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .intro-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 260px); gap: 24px; }
+      .intro h1 { font-size: 3.4rem; }
+      .section-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 560px) {
+      .wrap { width: calc(100% - 32px); }
+      .nav { padding-top: .7rem; }
+      .nav-links { gap: 0 .9rem; }
+      .nav-links a { font-size: .9rem; }
+      .intro-inner { grid-template-columns: 1fr; padding-block: 28px; }
+      .intro h1 { font-size: 2.9rem; }
+      .portrait { max-width: 260px; }
+      .band { padding-block: 38px; }
+      h2 { font-size: 2.25rem; }
+      .projects, .skills, .contact-list div { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 420px) {
+      .interest-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scene span { animation: none; }
+    }
+  </style>
+</head>
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <nav class="wrap nav" aria-label="Main navigation">
+      <a class="brand" href="#top"><span class="initials" aria-hidden="true">MH</span> Mustafa Hasan</a>
+      <div class="nav-links">
+        <a href="#about">About Me</a>
+        <a href="#resume">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section id="about" class="intro" aria-labelledby="name">
+      <div class="wrap intro-inner">
+        <div>
+          <p class="eyebrow">Illinois Tech &middot; Chicago, IL</p>
+          <h1 id="name">Mustafa Hasan</h1>
+          <p class="discipline">Applied Cybersecurity &amp; Information Technology</p>
+          <p class="bio">I'm a cybersecurity and IT student at Illinois Tech. My experience spans cloud security, AI governance, and technical troubleshooting. I'm looking for internships in cybersecurity, cloud computing, or IT operations.</p>
+          <div class="actions">
+            <a class="button" href="#resume">View experience</a>
+            <a href="#projects">Explore projects</a>
+          </div>
+        </div>
+        <img class="portrait" src="headshot.jpg" alt="Mustafa Hasan" width="941" height="1200" fetchpriority="high">
+      </div>
+      <div class="wrap interests">
+        <h2>Extracurricular Activities</h2>
+        <div class="interest-grid">
+          <article class="interest">
+            <div class="scene court" aria-hidden="true"><span class="hoop-ball"></span></div>
+            <h3>Basketball</h3>
+            <p>I enjoy the pace of the game and making quick decisions with a team.</p>
+          </article>
+          <article class="interest">
+            <div class="scene pitch" aria-hidden="true"><span class="cricket-ball"></span><span class="bat"></span></div>
+            <h3>Cricket</h3>
+            <p>I like the patience, timing, and strategy that go into a good innings.</p>
+          </article>
+          <article class="interest">
+            <div class="scene" aria-hidden="true"><span class="robot"><span class="arm arm-left"></span><span class="arm arm-right"></span></span></div>
+            <h3>Robotics</h3>
+            <p>I enjoy building robots and experimenting with sensors and programming.</p>
+          </article>
+          <article class="interest">
+            <div class="scene road" aria-hidden="true"><span class="car"></span></div>
+            <h3>Long Drives</h3>
+            <p>A long drive gives me time to clear my head and come back with a fresh perspective.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="resume" class="band">
+      <div class="wrap section-grid">
+        <div class="section-title">
+          <h2>Experience</h2>
+        </div>
+        <div>
+          <article class="entry entry-current">
+            <div class="entry-head"><h3>Operations Associate</h3><span class="meta">October 2025 &ndash; Present</span></div>
+            <p class="meta">Amazon Fresh, Norridge, IL &middot; Amazon Fulfillment Center, Skokie, IL</p>
+            <ul>
+              <li>Fulfill online orders using warehouse management systems, RF scanners, and barcode tools to verify items.</li>
+              <li>Receive, sort, stage, and ship inventory across inbound, outbound, and dispatch operations.</li>
+              <li>Resolve order, return, and workflow exceptions in enterprise systems to maintain accurate inventory records.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>FORGE Student Intern</h3><span class="meta">October 2026 &ndash; December 2026</span></div>
+            <p class="meta">Northwestern FORGE &middot; Chicago Lead &middot; Remote</p>
+            <ul>
+              <li>Collaborated with CGI on a Northwestern FORGE capstone to standardize AI approval, deployment, and monitoring.</li>
+              <li>Helped define AI risk tiers, approval workflows, and control ownership so oversight decisions could be traced.</li>
+              <li>Planned tests across 10+ machine learning, generative AI, and agentic AI use cases, targeting at least 80% reviewer agreement.</li>
+            </ul>
+            <a class="entry-link" href="#ai-governance">See the AI governance capstone</a>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>AWS Global University Program Representative</h3><span class="meta">September 2026 &ndash; November 2026</span></div>
+            <p class="meta">NEXT GEN TEAM &middot; On behalf of Amazon Web Services</p>
+            <ul>
+              <li>Met the program target of 250 AWS Builder Center sign-ups through campus outreach.</li>
+              <li>Led two student sessions, hosted two tabling events, and made seven class announcements to introduce students to AWS resources.</li>
+              <li>Published 12 social posts and filed weekly activity reports to track outreach.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Cybersecurity Engineering Intern</h3><span class="meta">May 2026 &ndash; September 2026</span></div>
+            <p class="meta">Eloria (Grupo Eloria) &middot; Remote</p>
+            <ul>
+              <li>Implemented security controls, monitored AWS and network environments, and analyzed findings to support IAM, compliance, and vulnerability remediation.</li>
+              <li>Developed API integrations with authentication, authorization, and access controls to automate secure data exchange.</li>
+              <li>Supported solutions architecture and UI/UX improvements for CREO Connect v1.0 with product and engineering teams.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Vice President of Education</h3><span class="meta">November 2024 &ndash; December 2025</span></div>
+            <p class="meta">Illinois Tech Robotics &middot; Volunteer leadership</p>
+            <ul>
+              <li>Built organizational knowledge through alumni outreach, history logs, project records, and workshops.</li>
+              <li>Led workshops on robotics, programming, and engineering design to build technical and teamwork skills.</li>
+              <li>Maintained structured project archives and documentation to preserve knowledge and support continuity for future teams.</li>
+            </ul>
+          </article>
+          <article class="entry">
+            <div class="entry-head"><h3>Data4All Science Workshop</h3><span class="meta">September 2022 &ndash; November 2022</span></div>
+            <p class="meta">University of Chicago</p>
+            <ul>
+              <li>Collaborated on Python analysis of cholera epidemic datasets to investigate trends as part of a data science workshop.</li>
+              <li>Identified key trends and communicated findings through data-driven reports to support team understanding.</li>
+              <li>Developed and documented analyses in Jupyter Notebook to support reproducibility, clarity, and collaboration across the team.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="band tint">
+      <div class="wrap section-grid">
+        <div class="section-title"><h2>Projects</h2></div>
+        <div class="projects">
+          <article class="project project-featured" id="ai-governance">
+            <p class="meta">AI Governance &middot; October 2026</p>
+            <h3>Rules for Using AI and Protecting Customer Data</h3>
+            <p>Our Northwestern FORGE team collaborated with CGI to develop a consistent review process for predictive, generative, and agentic AI. The interactive scorecard assesses eight risk factors, assigns a risk tier, and recommends a next step for human reviewers.</p>
+            <p>The project also includes a risk assessment workbook, an intake and approval process, and a draft responsible-use policy covering customer data, safeguards, and oversight.</p>
+            <div class="actions">
+              <a class="button" href="https://github.com/mhasaniit/AI_Governance" aria-label="View Project: Rules for Using AI and Protecting Customer Data">View Project</a>
+              <a href="https://mhasaniit.github.io/AI_Governance/">Try the live risk scorecard</a>
+            </div>
+          </article>
+          <article class="project">
+            <p class="meta">Cybersecurity &middot; May 2026</p>
+            <h3>Secure Hybrid Enterprise Network Design</h3>
+            <p>Designed a hybrid network for controlled unclassified information to address CMMC 2.0 Level 2 and NIST SP 800-171 requirements. Integrated Azure AD and Sentinel SIEM through encrypted VPN and planned segmentation, failover, and MFA.</p>
+            <a class="button" href="https://github.com/mhasaniit/Secure-Hybrid-Enterprise-Network-Design-Engineering-Firm-" aria-label="View Project: Secure Hybrid Enterprise Network Design">View Project</a>
+          </article>
+          <article class="project">
+            <p class="meta">Java, MySQL, JDBC &middot; May 2026</p>
+            <h3>IT Trouble Ticket Management System</h3>
+            <p>Built a modular Java application backed by MySQL for ticket creation, assignment, status tracking, and resolution. Tested data persistence and ticket workflows in Eclipse.</p>
+            <a class="button" href="https://github.com/mhasaniit/IT-Trouble-Ticket-Management-System" aria-label="View Project: IT Trouble Ticket Management System">View Project</a>
+          </article>
+          <article class="project">
+            <p class="meta">HTML, CSS &middot; April 2026</p>
+            <h3>Web Development Project</h3>
+            <p>Built a responsive, multi-page portfolio with consistent layouts and navigation across About, Resume, and Projects pages.</p>
+            <a class="button" href="https://github.com/mhasaniit/webdev_project_1" aria-label="View Project: Web Development Project">View Project</a>
+          </article>
+          <article class="project">
+            <p class="meta">Python &middot; December 2025</p>
+            <h3>Shape Analysis Tool</h3>
+            <p>Built a Python program to generate shapes and calculate geometric properties, with results available in the terminal and a graphical interface.</p>
+            <a class="button" href="https://github.com/mhasaniit/Random-Shape-Area-Calculator-Python-" aria-label="View Project: Shape Analysis Tool">View Project</a>
+          </article>
+          <article class="project">
+            <p class="meta">Linux &middot; October 2025</p>
+            <h3>Linux File Viewing and Text Analysis</h3>
+            <p>Used command-line tools such as <code>head</code>, <code>tail</code>, and <code>od</code> to inspect configuration files. Used <code>file</code> and <code>strings</code> to identify an executable and extract readable text.</p>
+            <a class="button" href="https://github.com/mhasaniit/Linux-File-Viewing-and-Text-Analysis" aria-label="View Project: Linux File Viewing and Text Analysis">View Project</a>
+          </article>
+          <article class="project">
+            <p class="meta">Java &middot; April 2025</p>
+            <h3>Java-Based Streaming System</h3>
+            <p>Developed a streaming application with user accounts, personalized playlists, file imports, and playback tracking.</p>
+            <a class="button" href="https://github.com/mhasaniit/Streaming-System-Java-Application" aria-label="View Project: Java-Based Streaming System">View Project</a>
+          </article>
+          <article class="project">
+            <p class="meta">C++, Arduino &middot; October 2024</p>
+            <h3>Osoyoo Line-Following Robot</h3>
+            <p>Built an Arduino Uno robot that used sensors to follow a marked track. It achieved a 97% success rate and the fastest competition time of 27 seconds.</p>
+            <a class="button" href="https://github.com/mhasaniit/Osoyoo-Line-Following-Robot-" aria-label="View Project: Osoyoo Line-Following Robot">View Project</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="band">
+      <div class="wrap section-grid">
+        <div class="section-title"><h2>Skills</h2></div>
+        <div>
+          <div class="skills">
+            <div class="subsection"><h3>Programming</h3><p>Java, Python, C++, SQL, MySQL, JavaScript, HTML, CSS</p></div>
+            <div class="subsection"><h3>Cloud &amp; Platforms</h3><p>AWS core services, cloud security, IAM, Azure AD, Microsoft Sentinel SIEM, basic deployment</p></div>
+            <div class="subsection"><h3>Tools</h3><p>Linux, Ubuntu, command line, GitHub, GitLab, VS Code, Eclipse IDE, Microsoft Office, Salesforce</p></div>
+            <div class="subsection"><h3>Security &amp; Engineering</h3><p>Network defense, authentication, access controls, VPNs, Zero Trust, testing, documentation</p></div>
+          </div>
+          <div class="credentials">
+            <h3>Certifications &amp; Training</h3>
+            <ul>
+              <li>AWS Academy Graduate, Cloud Security Foundations Training Badge &middot; <time datetime="2026-07">July 2026</time></li>
+              <li>AWS Academy Graduate, Cloud Foundations Training Badge &middot; <time datetime="2026-03">March 2026</time></li>
+              <li>DrupalCon CMS Fundamentals Certification &middot; <time datetime="2026-03">March 2026</time></li>
+              <li>uCertify CompTIA Preparation Course Certification &middot; <time datetime="2025-12">December 2025</time></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="band tint">
+      <div class="wrap section-grid">
+        <div class="section-title"><h2>Education</h2></div>
+        <div>
+          <div class="subsection">
+            <h3>Illinois Institute of Technology</h3>
+            <p>Bachelor of Science in Applied Cybersecurity &amp; Information Technology &middot; Expected June 2028</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band contact">
+      <div class="wrap section-grid">
+        <div class="section-title"><h2>Contact</h2></div>
+        <dl class="contact-list">
+          <div><dt>University email</dt><dd><a href="mailto:mhasan14@hawk.illinoistech.edu">mhasan14@hawk.illinoistech.edu</a></dd></div>
+          <div><dt>Personal email</dt><dd><a href="mailto:hasanmustafa1605@gmail.com">hasanmustafa1605@gmail.com</a></dd></div>
+          <div><dt>Phone</dt><dd><a href="tel:+17735512730">773-551-2730</a></dd></div>
+          <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/mustafahasaniit">linkedin.com/in/mustafahasaniit</a></dd></div>
+          <div><dt>GitHub</dt><dd><a href="https://github.com/mhasaniit">github.com/mhasaniit</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>Mustafa Hasan</span><a href="#top">Back to top</a></footer>
+</body>
+</html>
